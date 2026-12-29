@@ -1,0 +1,9 @@
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train_scaled, y_train)
+
+prediction = model.predict(X_test_scaled)
+prediction = (prediction >= 0.5).astype(int)
+
+print("Linear Regression:", prediction)
