@@ -1,0 +1,8 @@
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()
+model.fit(X_train_scaled, y_train)
+
+prediction = model.predict(X_test_scaled)
+
+print("Logistic Regression:", prediction)
