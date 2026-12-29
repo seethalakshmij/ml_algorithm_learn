@@ -1,0 +1,36 @@
+from sklearn.neighbors import KNeighborsClassifier
+
+# Input features
+# [Glucose, BMI, Age, BP]
+
+X = [
+    [150, 7, 6, 80],
+    [180, 8, 5, 90],
+    [120, 6, 8, 75],
+    [130, 6.5, 9, 85],
+    [170, 7.5, 6, 88],
+    [110, 5.5, 8, 70]
+]
+
+# Output labels (example only)
+y = [1, 1, 0, 0, 1, 0]
+
+# Create KNN model
+model = KNeighborsClassifier(n_neighbors=3)
+
+# Train the model
+model.fit(X, y)
+
+# Get user input
+glucose = float(input("Enter glucose level: "))
+bmi = float(input("Enter BMI: "))
+age = float(input("Enter age: "))
+bp = float(input("Enter blood pressure: "))
+
+# Predict
+prediction = model.predict([[glucose, bmi, age, bp]])
+
+if prediction[0] == 1:
+    print("Prediction: Diabetes")
+else:
+    print("Prediction: No Diabetes")
